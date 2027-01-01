@@ -1,9 +1,9 @@
 # Get-LionISO.ps1 - Download the OFFICIAL Apple Mac OS X Lion 10.7 installer and convert it to a raw ISO for QEMU/OpenCore.
-# Usage: right-click -> Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File Get-LionISO.ps1 [-OutDir D:\lion-iso] [-QemuImg D:\ZJR\qemu8\qemu-img.exe] [-SevenZip C:\Progra~1\7-Zip\7z.exe]
+# Usage: right-click -> Run with PowerShell, or:  powershell -ExecutionPolicy Bypass -File Get-LionISO.ps1 [-OutDir D:\lion-iso] [-QemuImg C:\qemu\qemu-img.exe] [-SevenZip C:\Progra~1\7-Zip\7z.exe]
 # Chain: InstallMacOSX.dmg (Apple CDN) -> 7z (UDIF/HFS+) -> InstallMacOSX.pkg -> XAR TOC byte-exact extract -> InstallESD.dmg -> qemu-img -> Lion-InstallESD.iso
 # Resumable: re-run any time; a SHA1-verified InstallESD.dmg already in the dir skips download+extract.
 # Needs: QEMU (qemu-img). 7-Zip auto-detected; if absent a portable copy is extracted from the official 7-zip.org installer (no system install).
-# Note: the .iso is a raw HFS+ disk image (bootable via OpenCore as a QEMU cdrom). It is NOT an El Torito PC-boot CD.
+# Note: the final .iso is GPT-wrapped (Wrap-LionGPT.ps1) so OpenCore 0.6.6 can read it; attach it as media=disk, NOT cdrom. It is NOT an El Torito PC-boot CD.
 param(
   [string]$OutDir = '',
   [string]$QemuImg = '',
@@ -11,7 +11,8 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 function Fail($m) { Write-Host $m; Read-Host 'Press Enter to close'; exit 1 }
-if (-not $OutDir) { $OutDir = Join-Path (if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }) 'lion-iso' }
+$SDIR = if ($PSScriptRoot) { $PSScriptRoot } else { (Get-Location).Path }
+if (-not $OutDir) { $OutDir = Join-Path $SDIR 'lion-iso' }
 New-Item -ItemType Directory -Force -Path $OutDir | Out-Null
 Set-Location $OutDir
 $URL = 'https://updates.cdn-apple.com/2021/macos/041-7683-20210614-E610947E-C7CE-46EB-8860-D26D71F0D3EA/InstallMacOSX.dmg'
@@ -23,7 +24,7 @@ if (-not (Test-Path $curl)) { $curl = 'curl' }
 
 # 1) qemu-img
 if (-not $QemuImg) {
-  $cand = @('D:\ZJR\qemu8\qemu-img.exe', 'C:\Program Files\qemu\qemu-img.exe', 'C:\qemu\qemu-img.exe')
+  $cand = @((Join-Path $SDIR '..\qemu8\qemu-img.exe'), (Join-Path $SDIR '..\..\qemu8\qemu-img.exe'), 'C:\Program Files\qemu\qemu-img.exe', 'C:\qemu\qemu-img.exe')
   $cmd = Get-Command qemu-img.exe -ErrorAction SilentlyContinue
   if (-not $cmd) { $cmd = Get-Command qemu-img -ErrorAction SilentlyContinue }
   if ($cmd) { $cand = @($cmd.Source) + $cand }

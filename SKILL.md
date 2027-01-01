@@ -21,7 +21,7 @@ description: 在 Windows/Linux 的 QEMU（纯 TCG）中安装、启动、排障 
 
 ## 核心工作流
 
-1. **取套件**：`git clone https://github.com/Zjr0118/Lion-QEMU-Kit` 或下载 ZIP。**OC-Boot.img / OVMF_CODE.fd / OVMF_VARS.fd 只从仓库取**（skill 不 bundling 二进制）；云机历史素材同内容在 `/home/user/Doubao/chats/38461148020988930/Lion-QEMU/kit/`。本 skill 的 scripts 与仓库同源可直接用。
+1. **取套件**：`git clone https://github.com/Zjr0118/Lion-QEMU-Kit` 或下载 ZIP。**OC-Boot.img / OVMF_CODE.fd / OVMF_VARS.fd 只从仓库取**（skill 不 bundling 二进制）。本 skill 的 scripts 与仓库同源可直接用。
 2. **做安装源**：Windows 右键运行 `Get-LionISO.ps1`；Linux `bash get-lion-iso.sh`。产物 `Lion-InstallESD.iso` 应为 5,149,360,640 字节、SHA256 `30003bba…`（全值见 hashes-layout.md）。已有 raw 只包裹：`Wrap-LionGPT.ps1 -RawIso <raw>` 或 `bash get-lion-iso.sh <outdir> <raw>`。
 3. **安装**：运行 `Start-Lion-Installer.ps1`。OC picker 选 "Mac OS X Install ESD" → 磁盘工具抹目标盘为 **Mac OS 扩展（日志式）**、名 `Lion` → 重新安装 Mac OS X → 同意 → 选 `Lion`。一阶段约 45min；自动重启后 picker 选目标盘 install 项（`Mac OS X Install Data`/`Lion`）进二阶段约 25min。**进度冻结 15–25min 且 qcow2 仍在增长 = 正常解包，别关**。Setup Assistant：注册字段必填（可 dummy）、密码两遍一致、"Connecting to Apple…" 超时自动跳过、时区在地图点选。完成后苹果菜单关机。
 4. **日常**：`Lion-Go.ps1` 直接进桌面。中文界面：系统偏好设置→Language & Text→拖「简体中文」到顶→注销重登；时区在日期与时间里地图点选。快捷方式目标 `powershell.exe -ExecutionPolicy Bypass -File …\Lion-Go.ps1`，图标用 `assets/lion.ico`。
@@ -33,4 +33,4 @@ description: 在 Windows/Linux 的 QEMU（纯 TCG）中安装、启动、排障 
 - 安装源必须 **GPT 包裹** 且按硬盘挂 `if=ide,index=2,media=disk`；APM 整盘 raw 或 `media=cdrom`（2048 扇区呈现）都会让 OC 0.6.6 读不到。
 - USB 用 `usb-ehci` + `usb-tablet` + `usb-kbd`（Lion 无 xHCI 驱动）；`-nodefaults` 消除空光驱 blank DVD 弹窗。
 - 不分发任何 Apple 二进制（整盘/InstallESD/ISO 不入库）；安装器只从苹果官方直链取。
-- 用户本机既有部署在 `D:\ZJR\vm\Lion\`（已装好 qcow2 + 桌面快捷方式「Lion 10.7.5」）；未经同意不改其原文件/系统设置。
+- 修改使用者既有的虚拟机磁盘、启动脚本或系统设置前必须先征得同意；已装好的机器日常只跑 `Lion-Go.ps1`，不要重建或覆盖其 qcow2。

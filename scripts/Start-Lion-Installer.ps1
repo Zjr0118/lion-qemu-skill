@@ -27,12 +27,12 @@ if ($isoHash -ne '30003bba17b11c9c0a6b6cf911ed18b58fda0a51340f11097548d236896dee
   Write-Host "WARNING: installer ISO SHA256 $isoHash differs from the verified build; continuing anyway."
 }
 $QEMU = $null; $QIMG = $null
-$cand = @('D:\ZJR\qemu8\qemu-system-x86_64.exe', 'C:\Program Files\qemu\qemu-system-x86_64.exe', 'C:\qemu\qemu-system-x86_64.exe')
+$cand = @((Join-Path $DIR '..\qemu8\qemu-system-x86_64.exe'), (Join-Path $DIR '..\..\qemu8\qemu-system-x86_64.exe'), 'C:\Program Files\qemu\qemu-system-x86_64.exe', 'C:\qemu\qemu-system-x86_64.exe')
 $cmd = Get-Command qemu-system-x86_64.exe -ErrorAction SilentlyContinue
 if (-not $cmd) { $cmd = Get-Command qemu-system-x86_64 -ErrorAction SilentlyContinue }
 if ($cmd) { $cand = @($cmd.Source) + $cand }
 $QEMU = $cand | Where-Object { Test-Path $_ } | Select-Object -First 1
-$cand2 = @('D:\ZJR\qemu8\qemu-img.exe', 'C:\Program Files\qemu\qemu-img.exe', 'C:\qemu\qemu-img.exe')
+$cand2 = @((Join-Path $DIR '..\qemu8\qemu-img.exe'), (Join-Path $DIR '..\..\qemu8\qemu-img.exe'), 'C:\Program Files\qemu\qemu-img.exe', 'C:\qemu\qemu-img.exe')
 $cmd2 = Get-Command qemu-img.exe -ErrorAction SilentlyContinue
 if (-not $cmd2) { $cmd2 = Get-Command qemu-img -ErrorAction SilentlyContinue }
 if ($cmd2) { $cand2 = @($cmd2.Source) + $cand2 }

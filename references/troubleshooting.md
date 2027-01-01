@@ -46,9 +46,8 @@
 
 ## 6 环境坑
 
-- 云机 /usr、/tmp 每轮重置；apt 需 `-o Dir::Etc::sourcelist=/tmp/aliyun.list -o Dir::Etc::sourceparts=-`；便携 pwsh 解出后需 chmod +x。
-- Windows 本机 PowerShell 执行策略：快捷方式/右键运行带 `-ExecutionPolicy Bypass`。
-- 用户 PATH 曾缺 System32 致 cmd 不识别命令 → 脚本内用全路径探测 QEMU。
+- 若在无持久化的沙箱/云机里操作：系统目录可能每轮重置，apt 需自带源 list 并用 `-o Dir::Etc::sourcelist=<list> -o Dir::Etc::sourceparts=-` 指定；便携 pwsh 解出后需 chmod +x。
+- Windows 的 PATH 可能缺 System32 致 cmd 不识别命令 → 脚本内用全路径探测 QEMU。
 
 ## 7 已否决路线（别再试）
 

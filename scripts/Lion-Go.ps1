@@ -13,7 +13,7 @@ if (-not (Test-Path 'OC-Boot.img') -or (Get-FileHash 'OC-Boot.img' -Algorithm SH
 $disk = Join-Path $DIR 'Lion-installed.qcow2'
 if (-not (Test-Path $disk)) { Fail 'Lion-installed.qcow2 not found. Run Start-Lion-Installer.ps1 first to install Lion.' }
 $QEMU = $null
-$cand = @('D:\ZJR\qemu8\qemu-system-x86_64.exe', 'C:\Program Files\qemu\qemu-system-x86_64.exe', 'C:\qemu\qemu-system-x86_64.exe')
+$cand = @((Join-Path $DIR '..\qemu8\qemu-system-x86_64.exe'), (Join-Path $DIR '..\..\qemu8\qemu-system-x86_64.exe'), 'C:\Program Files\qemu\qemu-system-x86_64.exe', 'C:\qemu\qemu-system-x86_64.exe')
 $cmd = Get-Command qemu-system-x86_64.exe -ErrorAction SilentlyContinue
 if (-not $cmd) { $cmd = Get-Command qemu-system-x86_64 -ErrorAction SilentlyContinue }
 if ($cmd) { $cand = @($cmd.Source) + $cand }
