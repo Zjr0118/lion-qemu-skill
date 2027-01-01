@@ -18,6 +18,7 @@ description: 在 Windows/Linux 的 QEMU（纯 TCG）中安装、启动、排障 
 - `references/hashes-layout.md`：校验值、官方直链、GPT 布局常量、完整 QEMU 参数块 —— 改参数或核对产物前必读
 - `references/troubleshooting.md`：全部踩坑与已验证死路 —— 任何报错先查这里
 - `references/publishing.md`：套件发布/更新到 GitHub 的认证与权限要点
+- B 站 48 秒实测演示视频：<https://www.bilibili.com/video/BV1xb2aziECb/>（给用户看效果/对外宣传用；官网与 README 同入口）
 
 ## 核心工作流
 
