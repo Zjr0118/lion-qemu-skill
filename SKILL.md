@@ -12,8 +12,8 @@ description: 在 Windows/Linux 的 QEMU（纯 TCG）中安装、启动、排障 
 
 - `scripts/Get-LionISO.ps1` / `scripts/get-lion-iso.sh`：官方 dmg 下载→XAR 精确解包→raw→GPT 包裹→哈希自检；断点续跑；sh 第二参数可 wrap-only
 - `scripts/Wrap-LionGPT.ps1`：已有 raw 整盘镜像秒转 OC 可识别的 GPT 包裹结构
-- `scripts/Start-Lion-Installer.ps1`：一键进安装器（自动建目标 qcow2，`-TargetGB` 可调）
-- `scripts/Lion-Go.ps1`：装好后一键日常启动
+- `scripts/Start-Lion-Installer.ps1` / `scripts/start-lion-installer.sh`：一键进安装器（自动建目标 qcow2；ps1 用 `-TargetGB`、sh 用第二参数）
+- `scripts/Lion-Go.ps1` / `scripts/lion-go.sh`：装好后一键日常启动（Win / Linux）
 - `assets/lion.ico`：桌面快捷方式图标
 - `references/hashes-layout.md`：校验值、官方直链、GPT 布局常量、完整 QEMU 参数块 —— 改参数或核对产物前必读
 - `references/troubleshooting.md`：全部踩坑与已验证死路 —— 任何报错先查这里
@@ -24,7 +24,7 @@ description: 在 Windows/Linux 的 QEMU（纯 TCG）中安装、启动、排障 
 1. **取套件**：`git clone https://github.com/Zjr0118/Lion-QEMU-Kit` 或下载 ZIP。**OC-Boot.img / OVMF_CODE.fd / OVMF_VARS.fd 只从仓库取**（skill 不 bundling 二进制）。本 skill 的 scripts 与仓库同源可直接用。
 2. **做安装源**：Windows 右键运行 `Get-LionISO.ps1`；Linux `bash get-lion-iso.sh`。产物 `Lion-InstallESD.iso` 应为 5,149,360,640 字节、SHA256 `30003bba…`（全值见 hashes-layout.md）。已有 raw 只包裹：`Wrap-LionGPT.ps1 -RawIso <raw>` 或 `bash get-lion-iso.sh <outdir> <raw>`。
 3. **安装**：运行 `Start-Lion-Installer.ps1`。OC picker 选 "Mac OS X Install ESD" → 磁盘工具抹目标盘为 **Mac OS 扩展（日志式）**、名 `Lion` → 重新安装 Mac OS X → 同意 → 选 `Lion`。一阶段约 45min；自动重启后 picker 选目标盘 install 项（`Mac OS X Install Data`/`Lion`）进二阶段约 25min。**进度冻结 15–25min 且 qcow2 仍在增长 = 正常解包，别关**。Setup Assistant：注册字段必填（可 dummy）、密码两遍一致、"Connecting to Apple…" 超时自动跳过、时区在地图点选。完成后苹果菜单关机。
-4. **日常**：`Lion-Go.ps1` 直接进桌面。中文界面：系统偏好设置→Language & Text→拖「简体中文」到顶→注销重登；时区在日期与时间里地图点选。快捷方式目标 `powershell.exe -ExecutionPolicy Bypass -File …\Lion-Go.ps1`，图标用 `assets/lion.ico`。
+4. **日常**：Windows `Lion-Go.ps1`、Linux `bash lion-go.sh`，直接进桌面。中文界面：系统偏好设置→Language & Text→拖「简体中文」到顶→注销重登；时区在日期与时间里地图点选。快捷方式目标 `powershell.exe -ExecutionPolicy Bypass -File …\Lion-Go.ps1`，图标用 `assets/lion.ico`。
 5. **排障/改参数**：先读 `references/troubleshooting.md`；核对哈希与参数读 `references/hashes-layout.md`。
 
 ## 硬约束（红线）
