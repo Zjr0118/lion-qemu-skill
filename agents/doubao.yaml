@@ -1,0 +1,7 @@
+interface:
+  display_name: "老苹果虚拟机"
+  short_description: "在 QEMU 里安装并日常运行 Mac OS X Lion 10.7.5 的验证方案与一键脚本"
+  default_prompt: "使用 $lion-qemu 帮我完成……"
+
+policy:
+  allow_implicit_invocation: true
